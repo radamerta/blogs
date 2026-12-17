@@ -1,1 +1,53 @@
-[data-bs-theme=dark] .ai-chat-window,[data-bs-theme=dark] .chat-box,[data-bs-theme=dark] .chat-container,[data-bs-theme=dark] .chat-widget{background-color:#1e293b!important;color:#e2e8f0!important;border-color:#334155!important}[data-bs-theme=dark] .chat-body,[data-bs-theme=dark] .chat-messages{background-color:#0f172a!important;color:#e2e8f0!important}[data-bs-theme=dark] .chat-bubble-bot,[data-bs-theme=dark] .message-bot{background-color:#1e293b!important;color:#f1f5f9!important;border:1px solid #334155!important}[data-bs-theme=dark] .chat-footer,[data-bs-theme=dark] .chat-input-area{background-color:#1e293b!important;border-top:1px solid #334155!important}[data-bs-theme=dark] .chat-input-area input,[data-bs-theme=dark] .chat-input-area textarea{background-color:#0f172a!important;color:#f8fafc!important;border-color:#334155!important}.ai-message p,.chat-bubble,.chat-bubble-bot,.chat-bubble-user,.chat-message,.message-content{text-align:left!important;word-wrap:break-word;overflow-wrap:break-word;line-height:1.6!important;letter-spacing:.01em}.rm-endchat-overlay{position:absolute;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:9999;padding:1rem;border-radius:inherit}.rm-endchat-box{background:var(--ds-body-bg,#fff);color:var(--ds-body-color,#0f172a);border:1px solid var(--ds-border-color,#e2e8f0);border-radius:14px;padding:1.25rem;width:100%;max-width:340px;box-shadow:0 20px 35px rgba(0,0,0,.25);text-align:center;animation:.2s ease-out rmFadeIn}@keyframes rmFadeIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}.rm-endchat-box p{font-size:.9rem;line-height:1.5;margin-bottom:1rem;font-weight:500}.rm-endchat-actions{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}.ai-chat-window button,.chat-container button,.chat-widget button,.rm-btn{transition:.25s cubic-bezier(.4, 0, .2, 1)!important;cursor:pointer}.rm-btn{border:none;border-radius:8px;padding:.5rem .9rem;font-size:.82rem;font-weight:600;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.12)}.rm-btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.2);filter:brightness(1.08)}.rm-btn:active{transform:translateY(0)}.rm-btn-yes{background:linear-gradient(135deg,#1f287d,#3b82f6)!important}.rm-btn-no{background:linear-gradient(135deg,#e11d48,#f97316)!important}.rm-btn-rating{background:linear-gradient(135deg,#d97706,#facc15)!important;color:#0f172a!important}.rm-draggable-window{min-width:280px!important;min-height:360px!important;max-width:95vw!important;max-height:92vh!important;position:fixed!important;box-sizing:border-box!important}.rm-drag-handle{cursor:move!important;user-select:none}.rm-resize-handle{position:absolute;width:16px;height:16px;right:2px;bottom:2px;cursor:nwse-resize;z-index:10000;background:linear-gradient(135deg,transparent 50%,var(--ds-primary,#1f287d) 50%);border-bottom-right-radius:8px;opacity:.65;transition:opacity .2s,transform .2s}.rm-resize-handle:hover{opacity:1;transform:scale(1.15)}
+/* ========================================================= RADAMERTA.ID - CUSTOM OVERRIDE CSS (KHUSUS #rdmAiBox) Target Langsung: #rdmAiBox, #rdmAiHeader, #rdmAiMessages, .rdm-note-card, #rdmCloseBtn, #rdmResizeHandle, dll. ========================================================= */
+
+/* 1. Perbaikan Dark/Light Mode (Sinkron dengan data-bs-theme) */ [data-bs-theme="dark"] #rdmAiBox { background-color: #1e293b !important; color: #e2e8f0 !important; border: 1px solid #334155 !important; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55) !important; }
+
+[data-bs-theme="dark"] #rdmAiHeader { background: linear-gradient(135deg, #0f172a, #1e293b) !important; border-bottom: 1px solid #334155 !important; }
+
+[data-bs-theme="dark"] #rdmAiMessages, [data-bs-theme="dark"] #rdmProfileView { background-color: #0f172a !important; color: #e2e8f0 !important; }
+
+[data-bs-theme="dark"] .rdm-prof-card, [data-bs-theme="dark"] .rdm-note-card { background-color: #1e293b !important; color: #e2e8f0 !important; border: 1px solid #334155 !important; }
+
+[data-bs-theme="dark"] #rdmAiForm { background-color: #1e293b !important; border-top: 1px solid #334155 !important; }
+
+[data-bs-theme="dark"] #rdmAiInput, [data-bs-theme="dark"] .rdm-rate-input { background-color: #0f172a !important; color: #f8fafc !important; border: 1px solid #334155 !important; }
+
+/* 2. Ukuran teks "Catatan Penyimpanan Riwayat" disesuaikan */ .rdm-note-card { font-size: 0.78rem !important; line-height: 1.45 !important; font-weight: 400 !important; padding: 0.65rem 0.85rem !important; border-radius: 10px !important; opacity: 0.9; }
+
+.rdm-note-card strong { font-weight: 600 !important; }
+
+/* 3. Teks Chat Rapi & Rata Kiri (Left Align) */ #rdmAiMessages, #rdmAiMessages > div, #rdmAiMessages p, #rdmProfileView p, #rdmProfileView li { text-align: left !important; word-wrap: break-word; overflow-wrap: break-word; line-height: 1.6 !important; }
+
+/* 4. Hover & Gradasi Warna Cantik untuk Semua Tombol Asisten */ #rdmAiBox button { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important; cursor: pointer; }
+
+#rdmAiSend, .rdm-submit-rate { background: linear-gradient(135deg, #1f287d, #3b82f6) !important; color: #ffffff !important; border: none !important; box-shadow: 0 4px 10px rgba(31, 40, 125, 0.25) !important; }
+
+#rdmAiSend:hover, .rdm-submit-rate:hover, .rdm-back-chat:hover, .rdm-btn-icon:hover { transform: translateY(-1px) !important; filter: brightness(1.1) !important; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2) !important; }
+
+.rdm-btn-icon:active, #rdmAiSend:active, .rdm-submit-rate:active { transform: translateY(0) !important; }
+
+/* 5. Estetika Modal Akhir Chat (3 Tombol: Ya, Tidak, ★ Rating) */ .rm-endchat-overlay { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 99999; padding: 1rem; border-radius: inherit; }
+
+.rm-endchat-box { background: #ffffff; color: #0f172a; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.25rem; width: 100%; max-width: 320px; box-shadow: 0 20px 35px rgba(0, 0, 0, 0.3); text-align: center; animation: rmFadeIn 0.2s ease-out; }
+
+[data-bs-theme="dark"] .rm-endchat-box { background: #1e293b; color: #f1f5f9; border-color: #334155; }
+
+@keyframes rmFadeIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+
+.rm-endchat-box p { font-size: 0.9rem; line-height: 1.5; margin-bottom: 1rem; font-weight: 500; }
+
+.rm-endchat-actions { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+
+.rm-btn { border: none; border-radius: 8px; padding: 0.5rem 0.9rem; font-size: 0.82rem; font-weight: 600; color: #ffffff; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); }
+
+.rm-btn-yes { background: linear-gradient(135deg, #1f287d, #3b82f6) !important; }
+
+.rm-btn-no { background: linear-gradient(135deg, #e11d48, #f97316) !important; }
+
+.rm-btn-rating { background: linear-gradient(135deg, #d97706, #facc15) !important; color: #0f172a !important; }
+
+/* 6. Drag & Resize UI pada #rdmAiBox */ #rdmAiHeader { cursor: move !important; user-select: none; }
+
+#rdmResizeHandle { position: absolute !important; width: 18px !important; height: 18px !important; right: 2px !important; bottom: 2px !important; cursor: nwse-resize !important; z-index: 10000 !important; background: linear-gradient(135deg, transparent 50%, #3b82f6 50%) !important; border-bottom-right-radius: 10px !important; opacity: 0.75 !important; transition: opacity 0.2s ease, transform 0.2s ease !important; }
+
+#rdmResizeHandle:hover { opacity: 1 !important; transform: scale(1.15) !important; }
