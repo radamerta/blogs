@@ -1,4 +1,85 @@
-!function(){"use strict";let e="themez";function t(t){let n="dark"===t?"dark":"light";document.documentElement.setAttribute("data-bs-theme",n);try{localStorage.setItem(e,n)}catch(a){}}window.radamertaEndChatDialog=function e(t,n){if(!t||t.querySelector(".rm-endchat-overlay"))return;let a=document.createElement("div");a.className="rm-endchat-overlay",a.innerHTML=`
+/**
+ * =========================================================
+ * RADAMERTA.ID - CUSTOM OVERRIDE JS (KHUSUS #rdmAiBox)
+ * Target Langsung: #rdmAiBox, #rdmAiHeader, #rdmAiMessages,
+ * #rdmCloseBtn, #rdmProfileTrigger, #rdmResizeHandle
+ * =========================================================
+ */
+(function () {
+  "use strict";
+
+  /* -------------------------------------------------------
+   * 1. FUNGSI DARK / LIGHT MODE (localStorage 'themez')
+   * ------------------------------------------------------- */
+  const THEME_KEY = "themez";
+
+  function applyTheme(theme) {
+    const validTheme = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-bs-theme", validTheme);
+    try {
+      localStorage.setItem(THEME_KEY, validTheme);
+    } catch (e) {}
+  }
+
+  function initDarkLightToggle() {
+    const saved = localStorage.getItem(THEME_KEY) || "light";
+    applyTheme(saved);
+
+    document.addEventListener("click", function (e) {
+      const btn = e.target.closest(
+        '[data-theme-toggle], #darkModeToggle, .dark-mode-toggle, .theme-toggle, .btn-theme'
+      );
+      if (!btn) return;
+      e.preventDefault();
+      const current = document.documentElement.getAttribute("data-bs-theme") || "light";
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+  }
+
+  /* -------------------------------------------------------
+   * 2. PERAPIAN TEKS CHAT (Spasi setelah tanda baca)
+   * ------------------------------------------------------- */
+  function formatPunctuationSpacing(text) {
+    if (!text) return text;
+    return text
+      .replace(/([.,;:!?])([A-Za-zÀ-ÿ])/g, "$1 $2")
+      .replace(/\s+([.,;:!?])/g, "$1")
+      .replace(/ {2,}/g, " ");
+  }
+
+  function observeAndCleanChatText() {
+    const box = document.getElementById("rdmAiMessages");
+    if (!box) return;
+
+    const cleanNode = (node) => {
+      if (node.nodeType === Node.TEXT_NODE && node.nodeValue.trim()) {
+        const cleaned = formatPunctuationSpacing(node.nodeValue);
+        if (cleaned !== node.nodeValue) node.nodeValue = cleaned;
+      } else if (node.nodeType === Node.ELEMENT_NODE && !["SCRIPT", "STYLE", "CODE", "PRE"].includes(node.tagName)) {
+        node.childNodes.forEach(cleanNode);
+      }
+    };
+
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((m) => {
+        m.addedNodes.forEach((n) => cleanNode(n));
+      });
+    });
+
+    observer.observe(box, { childList: true, subtree: true });
+    cleanNode(box);
+  }
+
+  /* -------------------------------------------------------
+   * 3. MODAL KONFIRMASI AKHIR CHAT (#rdmCloseBtn)
+   * ------------------------------------------------------- */
+  function showEndChatDialog() {
+    const chatWindow = document.getElementById("rdmAiBox");
+    if (!chatWindow || chatWindow.querySelector(".rm-endchat-overlay")) return;
+
+    const overlay = document.createElement("div");
+    overlay.className = "rm-endchat-overlay";
+    overlay.innerHTML = `
       <div class="rm-endchat-box">
         <p>Apakah Anda ingin mengakhiri chat dan menyimpan riwayat percakapan ini?</p>
         <div class="rm-endchat-actions">
@@ -7,4 +88,139 @@
           <button type="button" class="rm-btn rm-btn-rating" data-action="rating">&#9733; Rating</button>
         </div>
       </div>
-    `,a.addEventListener("click",function(e){let r=e.target.closest("[data-action]");if(!r)return;let i=r.getAttribute("data-action");if("yes"===i){try{let o=t.querySelector(".chat-messages, .chat-body");o&&localStorage.setItem("radamerta_chat_history",o.innerHTML)}catch(l){}t.style.display="none",a.remove()}else if("no"===i){try{localStorage.removeItem("radamerta_chat_history")}catch(d){}window.location.reload()}else if("rating"===i){let c=n||t.getAttribute("data-assistant-url")||"https://www.radamerta.id/";window.open(c,"_blank","noopener,noreferrer"),a.remove()}}),t.appendChild(a)},document.addEventListener("DOMContentLoaded",function(){!function n(){let a=localStorage.getItem(e)||"light";t(a),document.addEventListener("click",function(e){let n=e.target.closest("[data-theme-toggle], #darkModeToggle, .dark-mode-toggle, .theme-toggle, .btn-theme");if(!n)return;e.preventDefault();let a=document.documentElement.getAttribute("data-bs-theme")||"light";t("dark"===a?"light":"dark")})}(),function e(){let t=".chat-bubble-bot, .message-bot, .message-content, .ai-message",n=e=>{if(e.nodeType===Node.TEXT_NODE&&e.nodeValue.trim()){var t;let a=(t=e.nodeValue)?t.replace(/([.,;:!?])([A-Za-zÀ-ÿ])/g,"$1 $2").replace(/\s+([.,;:!?])/g,"$1").replace(/ {2,}/g," "):t;a!==e.nodeValue&&(e.nodeValue=a)}else e.nodeType!==Node.ELEMENT_NODE||["SCRIPT","STYLE","CODE","PRE"].includes(e.tagName)||e.childNodes.forEach(n)},a=new MutationObserver(e=>{e.forEach(e=>{e.addedNodes.forEach(e=>{e.nodeType===Node.ELEMENT_NODE&&(e.matches&&e.matches(t)?n(e):e.querySelectorAll&&e.querySelectorAll(t).forEach(n))})})});a.observe(document.body,{childList:!0,subtree:!0}),document.querySelectorAll(t).forEach(n)}(),function e(t,n){let a=document.querySelector(t);if(!a)return;a.classList.add("rm-draggable-window");let r=a.querySelector(n)||a;r.classList.add("rm-drag-handle");let i=!1,o=0,l=0,d=0,c=0;if(r.addEventListener("mousedown",function(e){if(e.target.closest("button, a, input"))return;i=!0;let t=a.getBoundingClientRect();a.style.left=t.left+"px",a.style.top=t.top+"px",a.style.right="auto",a.style.bottom="auto",o=e.clientX,l=e.clientY,d=t.left,c=t.top,e.preventDefault()}),document.addEventListener("mousemove",function(e){if(!i)return;let t=Math.max(0,Math.min(window.innerWidth-100,d+(e.clientX-o))),n=Math.max(0,Math.min(window.innerHeight-60,c+(e.clientY-l)));a.style.left=t+"px",a.style.top=n+"px"}),document.addEventListener("mouseup",function(){i=!1}),!a.querySelector(".rm-resize-handle")){let s=document.createElement("div");s.className="rm-resize-handle",a.appendChild(s);let u=!1,m=0,h=0,g=0,p=0;s.addEventListener("mousedown",function(e){u=!0;let t=a.getBoundingClientRect();m=e.clientX,h=e.clientY,g=t.width,p=t.height,e.preventDefault(),e.stopPropagation()}),document.addEventListener("mousemove",function(e){if(!u)return;let t=Math.max(280,g+(e.clientX-m)),n=Math.max(360,p+(e.clientY-h));a.style.width=t+"px",a.style.height=n+"px"}),document.addEventListener("mouseup",function(){u=!1})}}(".chat-window, .ai-chat-window, .chat-container, #chatbox",".chat-header, .ai-chat-header")})}();
+    `;
+
+    overlay.addEventListener("click", function (e) {
+      const actionBtn = e.target.closest("[data-action]");
+      if (!actionBtn) return;
+
+      const action = actionBtn.getAttribute("data-action");
+      if (action === "yes") {
+        // Chat tersimpan lokal & jendela ditutup
+        try {
+          const messages = document.getElementById("rdmAiMessages");
+          if (messages) {
+            localStorage.setItem("radamerta_chat_history", messages.innerHTML);
+          }
+        } catch (err) {}
+        chatWindow.style.display = "none";
+        overlay.remove();
+      } else if (action === "no") {
+        // Chat terhapus & halaman di-refresh
+        try {
+          localStorage.removeItem("radamerta_chat_history");
+        } catch (err) {}
+        window.location.reload();
+      } else if (action === "rating") {
+        // Buka tampilan Profil & Rating bawaan Radamerta (#rdmProfileTrigger)
+        const profileTrigger = document.getElementById("rdmProfileTrigger");
+        if (profileTrigger) {
+          profileTrigger.click();
+        }
+        overlay.remove();
+      }
+    });
+
+    chatWindow.appendChild(overlay);
+  }
+
+  function bindCloseButton() {
+    const closeBtn = document.getElementById("rdmCloseBtn");
+    if (!closeBtn) return;
+    // Gunakan capture: true agar mencegat event bawaan AsetA.js
+    closeBtn.addEventListener(
+      "click",
+      function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        showEndChatDialog();
+      },
+      true
+    );
+  }
+
+  /* -------------------------------------------------------
+   * 4. FITUR DRAG (#rdmAiHeader) & RESIZE (#rdmResizeHandle)
+   * ------------------------------------------------------- */
+  function initDragAndResize() {
+    const win = document.getElementById("rdmAiBox");
+    const header = document.getElementById("rdmAiHeader");
+    const resizer = document.getElementById("rdmResizeHandle");
+    if (!win || !header) return;
+
+    // --- Drag ---
+    let isDragging = false, startX = 0, startY = 0, initLeft = 0, initTop = 0;
+
+    header.addEventListener("mousedown", function (e) {
+      if (e.target.closest("button, a, input, #rdmProfileTrigger")) return;
+      isDragging = true;
+      const rect = win.getBoundingClientRect();
+      win.style.left = rect.left + "px";
+      win.style.top = rect.top + "px";
+      win.style.right = "auto";
+      win.style.bottom = "auto";
+      win.style.position = "fixed";
+      startX = e.clientX;
+      startY = e.clientY;
+      initLeft = rect.left;
+      initTop = rect.top;
+      e.preventDefault();
+    });
+
+    document.addEventListener("mousemove", function (e) {
+      if (!isDragging) return;
+      const newLeft = Math.max(0, Math.min(window.innerWidth - 100, initLeft + (e.clientX - startX)));
+      const newTop = Math.max(0, Math.min(window.innerHeight - 60, initTop + (e.clientY - startY)));
+      win.style.left = newLeft + "px";
+      win.style.top = newTop + "px";
+    });
+
+    document.addEventListener("mouseup", function () {
+      isDragging = false;
+    });
+
+    // --- Resize ---
+    if (resizer) {
+      let isResizing = false, rStartX = 0, rStartY = 0, startW = 0, startH = 0;
+
+      resizer.addEventListener("mousedown", function (e) {
+        isResizing = true;
+        const rect = win.getBoundingClientRect();
+        rStartX = e.clientX;
+        rStartY = e.clientY;
+        startW = rect.width;
+        startH = rect.height;
+        e.preventDefault();
+        e.stopPropagation();
+      });
+
+      document.addEventListener("mousemove", function (e) {
+        if (!isResizing) return;
+        const newW = Math.max(280, Math.min(window.innerWidth - 20, startW + (e.clientX - rStartX)));
+        const newH = Math.max(360, Math.min(window.innerHeight - 20, startH + (e.clientY - rStartY)));
+        win.style.width = newW + "px";
+        win.style.height = newH + "px";
+      });
+
+      document.addEventListener("mouseup", function () {
+        isResizing = false;
+      });
+    }
+  }
+
+  /* -------------------------------------------------------
+   * INISIALISASI
+   * ------------------------------------------------------- */
+  function start() {
+    initDarkLightToggle();
+    observeAndCleanChatText();
+    bindCloseButton();
+    initDragAndResize();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+})();
