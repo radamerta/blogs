@@ -55,7 +55,10 @@
       if (node.nodeType === Node.TEXT_NODE && node.nodeValue.trim()) {
         const cleaned = formatPunctuationSpacing(node.nodeValue);
         if (cleaned !== node.nodeValue) node.nodeValue = cleaned;
-      } else if (node.nodeType === Node.ELEMENT_NODE && !["SCRIPT", "STYLE", "CODE", "PRE"].includes(node.tagName)) {
+      } else if (
+        node.nodeType === Node.ELEMENT_NODE &&
+        !["SCRIPT", "STYLE", "CODE", "PRE"].includes(node.tagName)
+      ) {
         node.childNodes.forEach(cleanNode);
       }
     };
@@ -149,7 +152,11 @@
     if (!win || !header) return;
 
     // --- Drag ---
-    let isDragging = false, startX = 0, startY = 0, initLeft = 0, initTop = 0;
+    let isDragging = false,
+      startX = 0,
+      startY = 0,
+      initLeft = 0,
+      initTop = 0;
 
     header.addEventListener("mousedown", function (e) {
       if (e.target.closest("button, a, input, #rdmProfileTrigger")) return;
@@ -181,7 +188,11 @@
 
     // --- Resize ---
     if (resizer) {
-      let isResizing = false, rStartX = 0, rStartY = 0, startW = 0, startH = 0;
+      let isResizing = false,
+        rStartX = 0,
+        rStartY = 0,
+        startW = 0,
+        startH = 0;
 
       resizer.addEventListener("mousedown", function (e) {
         isResizing = true;
